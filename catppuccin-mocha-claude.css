@@ -1,0 +1,232 @@
+/*
+ * Catppuccin Mocha Theme for Claude Desktop App
+ * https://github.com/catppuccin/catppuccin
+ *
+ * Strategy: Override Claude's HSL-based CSS variable system so the entire
+ * UI cascades naturally, then add targeted overrides for edge cases.
+ *
+ * Claude uses variables like:  hsl(var(--bg-000) / 1)
+ * Values are "H S% L%" without the hsl() wrapper.
+ *
+ * Palette Reference (Mocha):
+ *   Rosewater  #f5e0dc  10 56% 91%     Flamingo  #f2cdcd  0 59% 88%
+ *   Pink       #f5c2e7  316 72% 86%    Mauve     #cba6f7  267 84% 81%
+ *   Red        #f38ba8  343 81% 75%    Maroon    #eba0ac  351 74% 73%
+ *   Peach      #fab387  23 92% 75%     Yellow    #f9e2af  41 86% 83%
+ *   Green      #a6e3a1  115 54% 76%    Teal      #94e2d5  170 57% 73%
+ *   Sky        #89dceb  189 71% 73%    Sapphire  #74c7ec  199 76% 69%
+ *   Blue       #89b4fa  217 92% 76%    Lavender  #b4befe  232 97% 85%
+ *   Text       #cdd6f4  226 64% 88%    Subtext1  #bac2de  220 23% 80%
+ *   Subtext0   #a6adc8  223 16% 72%    Overlay2  #9399b2  225 14% 64%
+ *   Overlay1   #7f849c  228 12% 55%    Overlay0  #6c7086  231 11% 47%
+ *   Surface2   #585b70  233 12% 39%    Surface1  #45475a  234 13% 31%
+ *   Surface0   #313244  237 16% 23%    Base      #1e1e2e  240 21% 15%
+ *   Mantle     #181825  240 21% 12%    Crust     #11111b  240 23% 9%
+ */
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CORE: Override Claude's HSL variable system
+   Applied to both :root and .darkTheme with !important
+   so it wins regardless of which theme claude.ai sets.
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+:root, .darkTheme, .lightTheme, [data-theme] {
+  /* â”€â”€ Backgrounds â”€â”€ */
+  --bg-000: 240 21% 15% !important;   /* Base */
+  --bg-100: 240 21% 12% !important;   /* Mantle */
+  --bg-200: 240 23% 9% !important;    /* Crust */
+  --bg-300: 240 23% 9% !important;    /* Crust */
+  --bg-400: 237 16% 23% !important;   /* Surface 0 */
+  --bg-500: 237 16% 23% !important;   /* Surface 0 */
+
+  /* â”€â”€ Text â”€â”€ */
+  --text-000: 226 64% 88% !important;   /* Text */
+  --text-100: 226 64% 88% !important;   /* Text */
+  --text-200: 220 23% 80% !important;   /* Subtext 1 */
+  --text-300: 223 16% 72% !important;   /* Subtext 0 */
+  --text-400: 228 12% 55% !important;   /* Overlay 1 */
+  --text-500: 225 14% 64% !important;   /* Overlay 2 */
+
+  /* â”€â”€ Borders â”€â”€ */
+  --border-100: 237 16% 23% !important;  /* Surface 0 */
+  --border-200: 234 13% 31% !important;  /* Surface 1 */
+  --border-300: 234 13% 31% !important;  /* Surface 1 */
+  --border-400: 233 12% 39% !important;  /* Surface 2 */
+
+  /* â”€â”€ Main accent (Claude's brand orange â†’ Peach) â”€â”€ */
+  --accent-brand: 23 92% 75% !important;        /* Peach */
+  --accent-main-000: 23 92% 75% !important;     /* Peach */
+  --accent-main-100: 23 92% 75% !important;     /* Peach */
+  --accent-main-200: 10 56% 91% !important;     /* Rosewater */
+  --accent-main-900: 240 23% 9% !important;     /* Crust */
+
+  /* â”€â”€ Pro badge accent (purple â†’ Mauve) â”€â”€ */
+  --accent-pro-000: 267 84% 81% !important;     /* Mauve */
+  --accent-pro-100: 267 84% 81% !important;     /* Mauve */
+  --accent-pro-200: 316 72% 86% !important;     /* Pink */
+  --accent-pro-900: 240 21% 15% !important;     /* Base */
+
+  /* â”€â”€ Secondary accent (blue â†’ Blue/Lavender) â”€â”€ */
+  --accent-secondary-000: 217 92% 76% !important;  /* Blue */
+  --accent-secondary-100: 217 92% 76% !important;  /* Blue */
+  --accent-secondary-200: 232 97% 85% !important;  /* Lavender */
+  --accent-secondary-900: 240 21% 15% !important;  /* Base */
+
+  /* â”€â”€ Danger (red) â”€â”€ */
+  --danger-000: 343 81% 75% !important;    /* Red */
+  --danger-100: 343 81% 75% !important;    /* Red */
+  --danger-200: 351 74% 73% !important;    /* Maroon */
+  --danger-900: 240 21% 15% !important;    /* Base */
+
+  /* â”€â”€ Success (green) â”€â”€ */
+  --success-000: 115 54% 76% !important;   /* Green */
+  --success-100: 115 54% 76% !important;   /* Green */
+  --success-200: 170 57% 73% !important;   /* Teal */
+  --success-900: 240 21% 15% !important;   /* Base */
+
+  /* â”€â”€ On-color text â”€â”€ */
+  --oncolor-100: 240 23% 9% !important;    /* Crust (dark text on light accent) */
+  --oncolor-200: 240 23% 9% !important;    /* Crust */
+  --oncolor-300: 240 21% 12% !important;   /* Mantle */
+
+  /* â”€â”€ Named brand colors â”€â”€ */
+  --white: 226 64% 88% !important;         /* Text (instead of pure white) */
+  --black: 240 23% 9% !important;          /* Crust (instead of pure black) */
+  --kraft: 23 92% 75% !important;          /* Peach */
+  --book-cloth: 23 92% 75% !important;     /* Peach */
+  --manilla: 41 86% 83% !important;        /* Yellow */
+  --clay: 23 92% 75% !important;           /* Peach */
+
+  /* â”€â”€ Legacy claude-* variables (title bar & shell) â”€â”€ */
+  --claude-foreground-color: #cdd6f4 !important;
+  --claude-background-color: #1e1e2e !important;
+  --claude-secondary-color: #a6adc8 !important;
+  --claude-border: #31324440 !important;
+  --claude-border-300: #45475a40 !important;
+  --claude-border-300-more: #45475a94 !important;
+  --claude-text-100: #cdd6f4 !important;
+  --claude-text-200: #bac2de !important;
+  --claude-text-400: #a6adc8 !important;
+  --claude-text-500: #9399b2 !important;
+  --claude-description-text: #bac2de !important;
+  --claude-accent-clay: #fab387 !important;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SCROLLBARS
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #181825;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #45475a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #585b70;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SELECTION
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+::selection {
+  background-color: rgba(203, 166, 247, 0.3) !important;
+  color: #cdd6f4 !important;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   CODE BLOCK SYNTAX HIGHLIGHTING (Mocha palette)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in  { color: #cba6f7 !important; }
+.hljs-string, .hljs-addition                        { color: #a6e3a1 !important; }
+.hljs-number, .hljs-literal                          { color: #fab387 !important; }
+.hljs-comment, .hljs-quote                           { color: #7f849c !important; font-style: italic; }
+.hljs-function, .hljs-title                          { color: #89b4fa !important; }
+.hljs-variable, .hljs-template-variable              { color: #f38ba8 !important; }
+.hljs-type, .hljs-class .hljs-title                  { color: #f9e2af !important; }
+.hljs-attribute, .hljs-attr                          { color: #f9e2af !important; }
+.hljs-symbol, .hljs-bullet                           { color: #94e2d5 !important; }
+.hljs-meta, .hljs-selector-id                        { color: #89b4fa !important; }
+.hljs-name, .hljs-tag                                { color: #cba6f7 !important; }
+.hljs-deletion                                       { color: #f38ba8 !important; }
+.hljs-section, .hljs-selector-class                  { color: #b4befe !important; }
+.hljs-regexp, .hljs-link                             { color: #fab387 !important; }
+.hljs-params                                         { color: #f2cdcd !important; }
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   TARGETED OVERRIDES
+   For elements that use hardcoded colors instead of
+   CSS variables.
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* Force body/html in case they have inline styles */
+html, body {
+  background-color: #1e1e2e !important;
+  color: #cdd6f4 !important;
+}
+
+/* Ensure code blocks use Catppuccin colors */
+pre, code,
+[class*="code-block"],
+[class*="hljs"],
+[class*="CodeMirror"] {
+  background-color: #181825 !important;
+  color: #cdd6f4 !important;
+}
+
+/* Inline code */
+:not(pre) > code {
+  background-color: #313244 !important;
+  color: #fab387 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+}
+
+/* Links */
+a:not([class]) {
+  color: #89b4fa !important;
+}
+
+a:not([class]):hover {
+  color: #74c7ec !important;
+}
+
+/* List markers */
+li::marker {
+  color: #cba6f7 !important;
+}
+
+/* Bold text */
+strong, b {
+  color: #f5e0dc !important;
+}
+
+/* Italic text */
+em, i:not([class]) {
+  color: #f2cdcd !important;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left-color: #cba6f7 !important;
+}
+
+/* Tables */
+th {
+  background-color: #313244 !important;
+  color: #b4befe !important;
+}
+
+tr:nth-child(even) {
+  background-color: rgba(49, 50, 68, 0.5) !important;
+}
