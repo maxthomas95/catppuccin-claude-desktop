@@ -36,8 +36,8 @@
   /* â"€â"€ Backgrounds â"€â"€ */
   --bg-000: 240 21% 15% !important;   /* Base */
   --bg-100: 240 21% 12% !important;   /* Mantle */
-  --bg-200: 240 23% 9% !important;    /* Crust */
-  --bg-300: 240 23% 9% !important;    /* Crust */
+  --bg-200: 240 21% 12% !important;   /* Mantle (was Crust — softens header/footer) */
+  --bg-300: 240 21% 12% !important;   /* Mantle (was Crust — softens header/footer) */
   --bg-400: 237 16% 23% !important;   /* Surface 0 */
   --bg-500: 237 16% 23% !important;   /* Surface 0 */
 
@@ -155,6 +155,7 @@ fieldset {
   border: 1px solid #45475a !important;        /* Surface1 */
   border-radius: 12px !important;
   transition: border-color 0.15s ease !important;
+  overflow: visible !important;
 }
 fieldset:focus-within {
   border-color: #585b70 !important;            /* Surface2 — brighter on focus */
@@ -228,16 +229,16 @@ pre, code,
   border-radius: 4px !important;
 }
 
-/* Links */
-a[href] {
+/* Links — use :not([class]) so chat-list titles (which have classes) stay white */
+a:not([class]) {
   color: #89b4fa !important;
 }
 
-a[href]:hover {
+a:not([class]):hover {
   color: #74c7ec !important;
 }
 
-a[href]:visited {
+a:not([class]):visited {
   color: #cba6f7 !important;                   /* Mauve */
 }
 
@@ -269,6 +270,25 @@ th {
 
 tr:nth-child(even) {
   background-color: rgba(49, 50, 68, 0.5) !important;
+}
+
+/* ======================================================
+   SHADOW SOFTENING
+   ====================================================== */
+
+/* Tone down harsh box-shadows that are amplified by the dark palette */
+* {
+  --tw-shadow-color: rgba(17, 17, 27, 0.3) !important;  /* Crust at 30% */
+}
+
+/* ======================================================
+   FOOTER / DISCLAIMER BAR
+   ====================================================== */
+
+footer, [class*="footer"], [class*="disclaimer"] {
+  background-color: #1e1e2e !important;        /* Base — match main bg */
+  color: #7f849c !important;                   /* Overlay1 */
+  border-top: 1px solid #313244 !important;    /* Surface0 — subtle separator */
 }
 
 /* ======================================================
