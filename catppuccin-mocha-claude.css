@@ -31,7 +31,9 @@
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 :root, .darkTheme, .lightTheme, [data-theme] {
-  /* â”€â”€ Backgrounds â”€â”€ */
+  color-scheme: dark !important;
+
+  /* â"€â"€ Backgrounds â"€â"€ */
   --bg-000: 240 21% 15% !important;   /* Base */
   --bg-100: 240 21% 12% !important;   /* Mantle */
   --bg-200: 240 23% 9% !important;    /* Crust */
@@ -143,6 +145,40 @@
   color: #cdd6f4 !important;
 }
 
+/* ======================================================
+   CHAT COMPOSER
+   ====================================================== */
+
+/* Chat composer container */
+fieldset {
+  background-color: #181825 !important;       /* Mantle */
+  border: 1px solid #45475a !important;        /* Surface1 */
+  border-radius: 12px !important;
+  transition: border-color 0.15s ease !important;
+}
+fieldset:focus-within {
+  border-color: #585b70 !important;            /* Surface2 — brighter on focus */
+}
+
+/* ProseMirror editor inside the composer */
+.ProseMirror, [contenteditable="true"] {
+  background-color: transparent !important;
+  color: #cdd6f4 !important;
+  caret-color: #f5e0dc !important;             /* Rosewater */
+}
+
+/* Placeholder text */
+.ProseMirror [data-placeholder]::before,
+[contenteditable="true"][data-placeholder]::before,
+[contenteditable="true"]:empty::before {
+  color: #7f849c !important;                   /* Overlay1 */
+  opacity: 1 !important;
+}
+::placeholder {
+  color: #7f849c !important;
+  opacity: 1 !important;
+}
+
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    CODE BLOCK SYNTAX HIGHLIGHTING (Mocha palette)
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -185,7 +221,7 @@ pre, code,
 }
 
 /* Inline code */
-:not(pre) > code {
+:not(pre) code {
   background-color: #313244 !important;
   color: #fab387 !important;
   padding: 2px 6px !important;
@@ -193,12 +229,16 @@ pre, code,
 }
 
 /* Links */
-a:not([class]) {
+a[href] {
   color: #89b4fa !important;
 }
 
-a:not([class]):hover {
+a[href]:hover {
   color: #74c7ec !important;
+}
+
+a[href]:visited {
+  color: #cba6f7 !important;                   /* Mauve */
 }
 
 /* List markers */
@@ -207,12 +247,12 @@ li::marker {
 }
 
 /* Bold text */
-strong, b {
+:not(pre):not(code) > strong, :not(pre):not(code) > b {
   color: #f5e0dc !important;
 }
 
 /* Italic text */
-em, i:not([class]) {
+:not(pre):not(code) > em, :not(pre):not(code) > i:not([class]) {
   color: #f2cdcd !important;
 }
 
@@ -229,4 +269,13 @@ th {
 
 tr:nth-child(even) {
   background-color: rgba(49, 50, 68, 0.5) !important;
+}
+
+/* ======================================================
+   FOCUS RINGS
+   ====================================================== */
+
+:focus-visible {
+  outline-color: #b4befe !important;           /* Lavender */
+  outline-offset: 2px !important;
 }

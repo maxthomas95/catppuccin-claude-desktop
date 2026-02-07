@@ -186,7 +186,8 @@ function killClaudeDesktop() {
       try { execSync('taskkill /F /IM "Claude.exe" 2>nul', { stdio: "ignore" }); } catch {}
       try { execSync('taskkill /F /IM "claude.exe" 2>nul', { stdio: "ignore" }); } catch {}
     } else if (process.platform === "darwin") {
-      try { execSync('pkill -f "Claude" 2>/dev/null', { stdio: "ignore" }); } catch {}
+      try { execSync('osascript -e \'quit app "Claude"\'', { stdio: "ignore" }); } catch {}
+      try { execSync('pkill -x "Claude" 2>/dev/null', { stdio: "ignore" }); } catch {}
     } else {
       try { execSync('pkill -f "claude-desktop" 2>/dev/null', { stdio: "ignore" }); } catch {}
     }
@@ -363,7 +364,6 @@ function generateLoaderScript(originalBasename, cssFilename) {
 
     // Inject on initial load and every subsequent navigation
     wc.on('dom-ready', doInject);
-    wc.on('did-finish-load', doInject);
     wc.on('did-navigate', function() { doInject(); });
     wc.on('did-navigate-in-page', function() { doInject(); });
   });
@@ -437,9 +437,15 @@ function installTheme(resourcesDir, st) {
   if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true });
 
   console.log("📂 Extracting app.asar...");
-  execSync(`npx asar extract "${st.asarPath}" "${tempDir}"`, {
-    stdio: "inherit",
-  });
+  try {
+    execSync(`npx asar extract "${st.asarPath}" "${tempDir}"`, {
+      stdio: "inherit",
+    });
+  } catch (err) {
+    console.error("❌ Failed to extract app.asar:", err.message);
+    if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true });
+    process.exit(1);
+  }
 
   // ── Copy CSS into app root ──
   console.log("🎨 Copying Catppuccin Mocha CSS...");
@@ -481,14 +487,31 @@ function installTheme(resourcesDir, st) {
   // ── Repack into a temp asar, then overwrite the original ──
   console.log("📦 Repacking modified app...");
   const tempAsarPath = path.join(resourcesDir, "app.asar.tmp");
-  execSync(`npx asar pack "${tempDir}" "${tempAsarPath}"`, {
-    stdio: "inherit",
-  });
+  try {
+    execSync(`npx asar pack "${tempDir}" "${tempAsarPath}"`, {
+      stdio: "inherit",
+    });
+  } catch (err) {
+    console.error("❌ Failed to repack app.asar:", err.message);
+    if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true });
+    if (fs.existsSync(tempAsarPath)) fs.unlinkSync(tempAsarPath);
+    process.exit(1);
+  }
 
   // ── Patch Electron fuses to allow modified asar ──
   if (!patchFuses(resourcesDir)) {
     console.error("❌ Failed to patch Electron fuses. Theme may not work.");
     console.error("   Try running as Administrator.");
+  }
+
+  // Sanity check: temp asar should be at least 50% the size of the backup
+  const backupSize = fs.statSync(st.backupPath).size;
+  const tempSize = fs.statSync(tempAsarPath).size;
+  if (tempSize < backupSize * 0.5) {
+    console.error(`❌ Repacked asar is suspiciously small (${tempSize} bytes vs ${backupSize} bytes backup). Aborting.`);
+    if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true });
+    fs.unlinkSync(tempAsarPath);
+    process.exit(1);
   }
 
   console.log("🔧 Activating patched asar...");
