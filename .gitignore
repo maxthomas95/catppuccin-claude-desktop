@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+*.png
+!preview.png
+.DS_Store
+Thumbs.db
+desktop.ini

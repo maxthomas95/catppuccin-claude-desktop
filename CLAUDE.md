@@ -41,3 +41,16 @@ The script tracks installation state (`clean`, `patched`, `legacy-patched`, `nee
 - No external dependencies beyond Node.js and `@electron/asar` (auto-installed at runtime)
 - Windows file-locking is handled by copying files instead of renaming
 - The Electron binary is backed up before fuse patching and restored on `--restore`
+
+## Git Workflow
+
+Two remotes are configured:
+
+- **`gitea`** — internal Gitea server (default push target)
+- **`github`** — public GitHub repository
+
+All commits push to Gitea by default (`git push`). Push to GitHub only when explicitly requested by the user. GitHub pushes use squash: all new commits since the last GitHub push are squashed into one clean commit. The squash commit message should summarize all changes and reference the changelog.
+
+## Changelog Maintenance
+
+Update `CHANGELOG.md` with every meaningful change. Group changes under version headings. When squash-pushing to GitHub, the changelog serves as the detailed record of what changed.
